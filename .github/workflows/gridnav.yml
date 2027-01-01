@@ -1,0 +1,24 @@
+name: gridnav
+on:
+  push:
+    paths: ["gridnav/**", ".github/workflows/gridnav.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: gridnav
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --break-system-packages uv
+      - run: uv sync
+      - run: uv run cmake -B build -S . -G Ninja && uv run cmake --build build
+      - run: uv run cmake -B build-tsan -S . -G Ninja -DSANITIZE=thread && uv run cmake --build build-tsan
+      - run: uv run cmake -B build-asan -S . -G Ninja -DSANITIZE=address,undefined && uv run cmake --build build-asan
+      - run: uv run pytest -q
