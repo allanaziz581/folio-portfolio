@@ -1,0 +1,20 @@
+[project]
+name = "labelbudget"
+version = "0.1.0"
+description = "Measure how many labelled images a model needs, and whether self-supervised pretraining lowers that number"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scikit-learn", "torch>=2.4"]
+[dependency-groups]
+dev = ["pytest"]
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["labelbudget"]
+# On Linux the default torch wheel brings several GB of GPU libraries that this project never uses.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -1,0 +1,21 @@
+name: labelbudget
+on:
+  push:
+    paths: ["labelbudget/**", ".github/workflows/labelbudget.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: labelbudget
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --break-system-packages uv
+      - run: uv sync
+      - run: uv run pytest -q

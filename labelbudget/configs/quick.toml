@@ -1,0 +1,28 @@
+# A few seconds, to check that everything runs. The numbers mean nothing.
+seeds = [0, 1]
+budgets = [0.01, 0.10]
+mask = 0.5
+position = "sincos"
+
+[ablation]
+budgets = [0.01]
+masks = [0.75]
+positions = ["none"]
+
+[vit]
+dim = 16
+depth = 1
+heads = 2
+
+[pretrain]
+epochs = 2
+batch = 64
+lr = 1e-3
+
+[train]
+max_steps = 20
+batch = 64
+eval_every = 10
+patience = 20
+lr = [3e-3]
+probe_lr = [1e-1]

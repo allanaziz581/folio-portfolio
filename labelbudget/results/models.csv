@@ -1,0 +1,4 @@
+model,parameters,ms_batch_1,ms_batch_256
+cnn,94410,0.0907,6.754
+vit,68042,0.1871,4.8786
+pixels,650,0.0084,0.0156

@@ -1,0 +1,29 @@
+seeds = [0, 1, 2, 3, 4]
+budgets = [0.01, 0.02, 0.05, 0.10, 0.25, 1.0]
+mask = 0.5
+position = "sincos"
+
+# Each ablation changes one setting and is run at these budgets only.
+[ablation]
+budgets = [0.01, 0.05, 0.25]
+masks = [0.25, 0.75]
+positions = ["learned", "none"]
+
+[vit]
+dim = 64
+depth = 2
+heads = 4
+
+[pretrain]
+epochs = 150
+batch = 64
+lr = 1e-3
+
+# Every method tries both of its learning rates; validation accuracy picks one.
+[train]
+max_steps = 800
+batch = 64
+eval_every = 10
+patience = 15
+lr = [1e-3, 3e-3]
+probe_lr = [1e-2, 1e-1]
