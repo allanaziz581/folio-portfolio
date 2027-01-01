@@ -1,0 +1,7 @@
+# Folio Portfolio
+
+Small, tested engineering projects. Each folder stands on its own, with its own README, tests and measured results.
+
+| Project | What it does | Built with |
+|---|---|---|
+| [tickcheck](tickcheck) | Finds faults in tick data, cleans two vendor formats, and measures what the faults would have done | C++17, Python, pandas, polars |

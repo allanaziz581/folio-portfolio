@@ -1,0 +1,13 @@
+[project]
+name = "tickcheck"
+version = "0.1.0"
+description = "Find faults in tick data, clean it, and measure what the faults would have done"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas>=2.2", "polars>=1.0", "pyarrow", "tzdata"]
+[dependency-groups]
+dev = ["pytest", "cmake", "ninja"]
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["tickcheck"]
