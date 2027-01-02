@@ -38,8 +38,12 @@ The tests also run against a build with AddressSanitizer and UndefinedBehaviorSa
 
 On an Apple M5 Max it checks about 9.5 million rows a second in 2.4 MB of memory, and finds every planted fault with no false alarms across ten generated files. In the generated data, 1% of faulty rows changed the volume of 38% of one-minute bars but left the median volatility the same. Full tables are in [RESULTS.md](RESULTS.md).
 
+## On real data
+
+[fixgap](fixgap) takes the same approach to 26 years of public exchange rates: two sources, one schema, pandas and polars held against each other, and a statistical test of why the sources disagree. The gap between the ECB's and the Fed's euro rate is 2.2 times as large on days of an ECB decision.
+
 ## Limits
 
-- All data is generated. The accuracy figures show that the rules work as written, not how often such faults occur in real feeds.
+- The tick data is generated. The accuracy figures show that the rules work as written, not how often such faults occur in real feeds.
 - The two vendor formats are invented examples.
 - A sequence number that arrives late is reported as a gap first and as late when it comes.
